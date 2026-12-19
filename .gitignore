@@ -1,0 +1,37 @@
+# 依赖与运行时（由脚本安装，不入库）
+node_modules/
+.deps/
+python-embed/
+python-embed.zip
+.venv/
+venv/
+
+# 构建产物
+dist/
+build/
+output/
+
+# 运行数据
+logs/
+data/sessions/
+data/index.jsonl
+data/index_docs.jsonl
+data/model-choice.json
+data/kb/**/*.meta.json
+data/kb/**/*.txt
+!data/kb/**/.gitkeep
+!data/kb/README.md
+
+# 临时文件
+tmp/
+*.log
+*.tmp
+*.pyc
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# 本地配置
+.env
+.env.*
+config/settings.local.yaml

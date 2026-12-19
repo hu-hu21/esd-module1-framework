@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src http://127.0.0.1:8720; style-src 'self' 'unsafe-inline';" />
+<title>模块一 · 双专家矿山评审</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="launcher-body">
+  <div class="titlebar">
+    <div class="brand">
+      <span class="logo"></span>
+      <div class="brand-text">
+        <strong>模块一 · 双专家矿山评审</strong>
+        <small>框架版 · 地质 / 采矿</small>
+      </div>
+    </div>
+    <div class="titlebar-status">
+      <span class="dot" id="llm-dot"></span>
+      <span id="llm-label">检测后端…</span>
+    </div>
+    <div class="win-controls">
+      <button class="wc" id="wc-min" title="最小化">—</button>
+      <button class="wc" id="wc-max" title="最大化">□</button>
+      <button class="wc wc-close" id="wc-close" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <main class="launcher-main">
+    <section class="hero">
+      <h1>选择智能体进入独立工作台</h1>
+      <p>两个独立技能，各自独立窗口、独立会话、独立检索权限。窗口之间不共享上下文，也不支持在同一窗口内切换角色。</p>
+    </section>
+
+    <section class="agent-grid" id="agent-grid"></section>
+
+    <section class="model-panel">
+      <div class="model-panel-head">
+        <div class="model-title">
+          <h2>问答模型</h2>
+          <p id="model-current">检测中…</p>
+        </div>
+        <div class="model-actions">
+          <select id="model-select" title="选择一个本机已安装的千问模型"></select>
+          <button class="btn" id="btn-model-refresh">刷新</button>
+          <button class="btn primary" id="btn-model-apply">切换模型</button>
+        </div>
+      </div>
+      <div class="model-hint" id="model-hint">只允许选择千问（Qwen）系列模型。</div>
+    </section>
+
+    <section class="launcher-panels">
+      <div class="panel">
+        <h2>知识库分片</h2>
+        <div class="kb-list" id="kb-list"></div>
+      </div>
+      <div class="panel">
+        <h2>运行状态</h2>
+        <dl class="kv" id="run-state"></dl>
+        <button class="btn ghost" id="btn-selftest">运行越权自检</button>
+        <div class="selftest-result" id="selftest-result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="launcher-footer">内容由AI大模型生成，请仔细甄别</footer>
+
+  <script src="launcher.js"></script>
+</body>
+</html>

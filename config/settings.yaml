@@ -1,0 +1,102 @@
+project: esd-module1-framework
+version: "0.1.0"
+
+# ============================================================
+# 运行模式：dev = 开发调试；delivery = 交付/演示
+# delivery 模式下若 llm.provider 为公有 API，服务直接拒绝启动
+# ============================================================
+runtime:
+  mode: dev
+
+knowledge_base:
+  root: data/kb
+  cache: data/index.jsonl
+  slice:
+    min_chars: 400
+    max_chars: 800
+    hard_max: 1000
+    overlap: 0.12
+    sample_ratio: 0.05
+  retrieve:
+    # 需求书 3.3：单次召回 8—15 条，重排后进入上下文不少于 5 条
+    top_k: 6
+    min_keep: 4
+    exact_version: true
+    # 相关性闸门：最高 BM25 分低于该值即判为“知识库未收录”，直接拒答不补位
+    min_score: 3.0
+
+llm:
+  # mock | ollama | openai
+  provider: ollama
+  # 只允许千问（Qwen）系列；30B–50B 为甲方问答档位
+  model: qwen3:30b-a3b-instruct-2507-q4_K_M
+  allowed_model_prefixes: ["qwen"]
+  keep_alive: "24h"
+  warmup: true
+  warmup_timeout: 600
+  base_url: http://127.0.0.1:11434
+  embed_model: ""
+  temperature: 0.1
+  max_tokens: 500
+  num_ctx: 6144
+  timeout: 300
+  api_key_env: OPENAI_API_KEY
+  public_api_hosts:
+    - api.openai.com
+    - api.anthropic.com
+    - dashscope.aliyuncs.com
+    - api.deepseek.com
+    - open.bigmodel.cn
+    - aip.baidubce.com
+
+# ============================================================
+# 模块一：双专家，独立窗口、独立会话、独立检索域
+# allowed_kbs 是 RAG 权限过滤的唯一依据，检索层强制执行
+# ============================================================
+agents:
+  agent-geology:
+    name: 地质评审智能体
+    short: 地质
+    role: geology
+    accent: "#f0a35e"
+    desc: 资源量估算、勘查程度、采样测试合规性评审
+    allowed_kbs: [K0, K1, K2, K4, K5]
+    examples:
+      - 普查阶段资源量估算块段闭合偏差怎么看？
+      - 详查报告里体重取值用邻区数据合规吗？
+      - 内检外检比例不达标会怎么处理？
+  agent-mining:
+    name: 采矿评审智能体
+    short: 采矿
+    role: mining
+    accent: "#5ea8f0"
+    desc: 开采方式、边坡参数、损失贫化、生产规模评审
+    allowed_kbs: [K0, K1, K3, K4, K5]
+    examples:
+      - 露天开采最终边坡角取值依据是什么？
+      - 损失率和贫化率没有设计依据算不算实质性问题？
+      - 生产规模与服务年限怎么匹配？
+
+roles:
+  geology:
+    name: 高级地质工程师
+    retrieval_domains: [K0, K1, K2, K4, K5]
+  mining:
+    name: 高级采矿工程师
+    retrieval_domains: [K0, K1, K3, K4, K5]
+
+guard:
+  # 需求书：连续 50 轮不中断、不丢上下文
+  max_rounds: 50
+  citation_similarity: 0.35
+  rewrite_retry: 2
+  no_evidence_reply: 知识库中未收录该问题相关内容，无法依据现行标准给出结论。请补充资料或转对应专业角色。
+
+server:
+  host: 127.0.0.1
+  # 与已有 ESD MineAgent 错开端口，两个应用可以并行运行
+  port: 8720
+
+paths:
+  log_dir: logs
+  export_dir: output

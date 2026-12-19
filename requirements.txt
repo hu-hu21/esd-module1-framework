@@ -1,0 +1,8 @@
+# 模块一框架后端运行时依赖（锁定版本）
+# 安装方式（在项目根目录执行）：
+#   python -m pip install --target .deps -r requirements.txt
+# python-embed 没有 pip 时，用系统 Python 安装到 .deps，运行时由 app/agents.py 加入 sys.path。
+fastapi==0.166.0
+uvicorn==0.56.0
+PyYAML==6.0.4
+pydantic==2.14.4

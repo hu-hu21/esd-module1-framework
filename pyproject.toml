@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "esd-module1-framework"
+version = "0.1.0"
+description = "模块一：双专家矿山评审智能体（框架与包管理层）"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "UNLICENSED" }
+dependencies = [
+  "fastapi==0.166.0",
+  "uvicorn==0.56.0",
+  "PyYAML==6.0.4",
+  "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[tool.setuptools]
+packages = ["app", "knowledge_base", "common_components", "roles", "rules"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

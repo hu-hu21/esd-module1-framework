@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src http://127.0.0.1:8720; style-src 'self' 'unsafe-inline';" />
+<title>智能体工作台</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="agent-body">
+  <header class="agent-head">
+    <div class="ah-badge" id="ah-badge">智</div>
+    <div class="ah-title">
+      <strong id="ah-name">智能体</strong>
+      <small id="ah-desc"></small>
+    </div>
+    <div class="ah-right">
+      <span class="pkb-badge" id="pkb-badge">权限域加载中…</span>
+      <span class="dot" id="ah-dot"></span>
+      <button class="wc" id="wc-min" title="最小化">—</button>
+      <button class="wc" id="wc-max" title="最大化">□</button>
+      <button class="wc wc-close" id="wc-close" title="关闭">✕</button>
+    </div>
+  </header>
+
+  <main class="agent-main">
+    <section class="chat-col">
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="empty-state" id="empty-state">
+          <h2 id="es-title">开始一个新的评审对话</h2>
+          <p id="es-desc"></p>
+          <div class="examples" id="examples"></div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <div class="composer-box">
+          <textarea id="input" rows="1" placeholder="发消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+          <div class="composer-bar">
+            <span class="hint" id="composer-hint">仅依据本智能体权限内的知识库作答</span>
+            <button class="btn-send" id="btn-send">发送</button>
+            <button class="btn-stop hidden" id="btn-stop">停止</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="source-col">
+      <div class="source-head">
+        <span>本次依据（检索层已按权限过滤）</span>
+        <span id="source-count">0 条</span>
+      </div>
+      <div class="source-scroll" id="source-scroll">
+        <div class="source-empty">提交问题后显示召回的知识库切片</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="agent.js"></script>
+</body>
+</html>
